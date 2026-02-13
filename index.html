@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد حب سعيد يا غدير ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-animation">
+        <div class="heart-bg"></div>
+    </div>
+
+    <!-- Navigation/Header -->
+    <header>
+        <div class="logo">G &hearts; A</div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1 class="glow-text">كل عام وأنتِ حبيبتي يا <span class="highlight">غدير</span></h1>
+            <p class="subtitle">أنتِ أجمل ما في حياتي</p>
+        </section>
+
+        <!-- Music Player Section -->
+        <section class="music-section">
+            <h2>موسيقى حبنا 🎵</h2>
+            <div class="disk-container">
+                <div class="disk" id="disk">
+                    <div class="disk-inner">
+                        <div class="disk-center"></div>
+                    </div>
+                </div>
+                <div class="music-controls">
+                    <button id="play-btn" class="control-btn"><i class="fas fa-play"></i></button>
+                    <div class="now-playing">اضغطي للتشغيل</div>
+                </div>
+                <audio id="audio-player" loop>
+                    <source src="music.mp3" type="audio/mpeg">
+                    متصفحك لا يدعم تشغيل الصوت
+                </audio>
+            </div>
+        </section>
+
+        <!-- Quotes Section -->
+        <section class="quotes-section">
+            <h2>كلمات لكِ ✨</h2>
+            <div class="carousel-container">
+                <button class="nav-btn prev"><i class="fas fa-chevron-right"></i></button>
+                <div class="quote-card glass-card">
+                    <p id="quote-text">"أحبك عدد أنفاس العالم.."</p>
+                </div>
+                <button class="nav-btn next"><i class="fas fa-chevron-left"></i></button>
+            </div>
+        </section>
+
+        <!-- Activities Section -->
+        <section class="activities-section">
+            <h2>فعالياتنا 💕</h2>
+
+            <div class="activity-grid">
+                <!-- Activity 1: Love Meter -->
+                <div class="activity-card glass-card">
+                    <h3>مقياس حبي لك</h3>
+                    <div class="meter-container">
+                        <div class="fill" id="love-fill">0%</div>
+                    </div>
+                    <button class="action-btn" onclick="measureLove()">قس الحب</button>
+                </div>
+
+                <!-- Activity 2: Gift Box -->
+                <div class="activity-card glass-card">
+                    <h3>هدية خاصة</h3>
+                    <div class="gift-box" onclick="openGift()">
+                        <div class="lid"></div>
+                        <div class="box"></div>
+                        <div class="gift-message hidden">أنتِ عيدي كل يوم ❤️</div>
+                    </div>
+                    <p class="instruction">اضغطي على الصندوق</p>
+                </div>
+
+                <!-- Activity 3: Reasons -->
+                <div class="activity-card glass-card">
+                    <h3>لماذا أحبك؟</h3>
+                    <p id="reason-text">اضغطي لمعرفة السبب...</p>
+                    <button class="action-btn" onclick="showReason()">سبب جديد</button>
+                </div>
+
+                <!-- Activity 4: Heart Clicker Game -->
+                <div class="activity-card glass-card">
+                    <h3>نبضات قلبي لك</h3>
+                    <div class="heart-clicker-container">
+                        <i class="fas fa-heart click-heart" id="click-heart" onclick="clickHeart()"></i>
+                    </div>
+                    <p>عدد الدقات: <span id="click-count">0</span></p>
+                </div>
+
+                <!-- Activity 5: Dua Generator -->
+                <div class="activity-card glass-card">
+                    <h3>دعاء لقلبكِ 🙏</h3>
+                    <p id="dua-text">اللهم احفظها لي...</p>
+                    <button class="action-btn" onclick="showDua()">دعاء جديد</button>
+                </div>
+
+                <!-- Activity 6: Global Love -->
+                <div class="activity-card glass-card">
+                    <h3>أحبك بكل لغات العالم 🌍</h3>
+                    <p id="lang-text" dir="ltr">I Love You</p>
+                    <p id="lang-name" class="small-text">(English)</p>
+                    <button class="action-btn" onclick="showGlobalLove()">لغة أخرى</button>
+                </div>
+
+                <!-- Activity 7: Date Night -->
+                <div class="activity-card glass-card">
+                    <h3>فكرة موعدنا القادم 🕯️</h3>
+                    <p id="date-text">اضغطي للاقتراح...</p>
+                    <button class="action-btn" onclick="showDateIdea()">اقتراح</button>
+                </div>
+
+                <!-- Activity 8: Planet Reveal -->
+                <div class="activity-card glass-card">
+                    <h3>كوكبي المفضل 🪐</h3>
+                    <div class="planet-container" onclick="revealPlanetName()">
+                        <div class="planet" id="planet-visual">
+                            <div class="ring"></div>
+                            <div class="surface"></div>
+                        </div>
+                        <p id="planet-name" class="hidden-name">غدير</p>
+                    </div>
+                    <p class="instruction">اضغطي على الكوكب</p>
+                </div>
+
+                <!-- Activity 9: Clam Reveal -->
+                <div class="activity-card glass-card">
+                    <h3>جوهرتي الثمينة 🐚</h3>
+                    <div class="clam-container" onclick="openClam()">
+                        <div class="clam-top"></div>
+                        <div class="pearl">
+                            <span class="pearl-text">غدير</span>
+                        </div>
+                        <div class="clam-bottom"></div>
+                    </div>
+                    <p class="instruction">اضغطي لفتح المحارة</p>
+                </div>
+
+                <!-- Activity 10: Floating Lanterns -->
+                <div class="activity-card glass-card">
+                    <h3>أمنية في السماء 🏮</h3>
+                    <div class="sky-container" onclick="releaseLantern()">
+                        <div class="moon"></div>
+                        <div class="lantern-base">✨</div>
+                    </div>
+                    <p class="instruction">اضغطي لإطلاق فانوس</p>
+                </div>
+
+                <!-- Activity 11: Magic Love Potion -->
+                <div class="activity-card glass-card">
+                    <h3>ترياق الحب 🧪</h3>
+                    <div class="potion-container" onclick="mixPotion()">
+                        <div class="flask">
+                            <div class="liquid"></div>
+                            <div class="bubbles">
+                                <span></span><span></span><span></span><span></span>
+                            </div>
+                        </div>
+                        <p class="potion-text">غدير</p>
+                    </div>
+                    <p class="instruction">اخلطي الترياق (اضغطي)</p>
+                </div>
+
+                <!-- Activity 12: Magic Mirror -->
+                <div class="activity-card glass-card">
+                    <h3>المرآة السحرية 🪞</h3>
+                    <div class="mirror-container" onclick="revealMirror()">
+                        <div class="mirror-frame">
+                            <div class="mirror-content">
+                                <p class="mirror-text">يا مرآتي.. من هي الأجمل؟</p>
+                                <p class="revealed-text">غدير</p>
+                            </div>
+                            <div class="mirror-fog"></div>
+                        </div>
+                    </div>
+                    <p class="instruction">امسحي الغبار (اضغطي)</p>
+                </div>
+            </div>
+
+            <!-- New Section: Message in a Bottle -->
+            <div class="bottle-section glass-card">
+                <h3>رسالة في زجاجة 🌊</h3>
+                <div class="sea">
+                    <div class="bottle" onclick="openBottle()">
+                        🍾
+                    </div>
+                </div>
+                <p id="bottle-msg" class="hidden-msg"></p>
+            </div>
+
+            <!-- New Section: Memory Lane -->
+            <div class="timeline-section">
+                <h2>شريط ذكرياتنا 🎞️</h2>
+                <div class="timeline">
+                    <div class="timeline-item left">
+                        <div class="content glass-card">
+                            <h3>أول لقاء</h3>
+                            <p>اليوم الذي تغيرت فيه حياتي للأبد.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right">
+                        <div class="content glass-card">
+                            <h3>أول اعتراف</h3>
+                            <p>حينما نطق قلبي قبل لساني.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item left">
+                        <div class="content glass-card">
+                            <h3>كل لحظة معك</h3>
+                            <p>هي ذكرى لا تنسى.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <canvas id="fireworks"></canvas>
+    <footer>
+        <p>صنع بحب لغدير ❤️ 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
